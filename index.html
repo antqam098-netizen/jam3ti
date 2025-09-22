@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>جامعتي</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1976d2">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <!-- Webfonts: Cairo for Arabic, Inter for UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- iOS home screen icon -->
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <!-- Note: generate /assets/icon-192.png, /assets/icon-512.png and /assets/icon.ico using the provided script generate-icons.ps1 -->
+</head>
+<body>
+  <header class="app-header">
+    <h1 data-i18n="appName">جامعتي</h1>
+    <div class="header-controls">
+      <button id="open-sidebar" class="sidebar-toggle" aria-label="open menu">☰</button>
+      <button id="toggle-lang" aria-label="toggle language">EN</button>
+      <button id="toggle-theme" aria-label="تبديل الوضع">🌙</button>
+      <button id="install-btn" class="hidden" data-i18n="install">تثبيت</button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">القائمة</div>
+    <div class="sidebar-menu">
+      <button id="menu-home" class="menu-btn">
+        <span class="icon"> <!-- home -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10.5z" fill="currentColor"/>
+          </svg>
+        </span>
+  <span class="label" data-i18n="menuHome">العودة إلى القائمة الرئيسية</span>
+      </button>
+      <button id="menu-show-timetable" class="menu-btn">
+        <span class="icon"> <!-- calendar -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M16 3v4M8 3v4M3 11h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+  <span class="label" data-i18n="menuShowTimetable">عرض الجدول الأسبوعي</span>
+      </button>
+      <button id="menu-add-lecture" class="menu-btn">
+        <span class="icon"> <!-- plus -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+  <span class="label" data-i18n="menuAddLecture">إضافة محاضرة</span>
+      </button>
+      <button id="menu-show-days" class="menu-btn">
+        <span class="icon"> <!-- days/list -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+  <span class="label" data-i18n="menuShowDays">عرض الأيام</span>
+      </button>
+      <button id="menu-info" class="menu-btn info-btn">
+        <span class="icon"> <!-- info -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.2" fill="none"/>
+            <path d="M11 11h2v5h-2v-5zM11 7h2v2h-2V7z" fill="currentColor"/>
+          </svg>
+        </span>
+  <span class="label" data-i18n="menuInfo">معلومات</span>
+      </button>
+    </div>
+    <div id="side-day-list" class="side-day-list hidden">
+  <div class="sidebar-header" data-i18n="chooseDay">اختر اليوم</div>
+      <ul id="day-list" class="day-list">
+  <li data-day="today" class="active" data-i18n="today">اليوم</li>
+  <li data-day="0" data-i18n="day0">الأحد</li>
+  <li data-day="1" data-i18n="day1">الأثنين</li>
+  <li data-day="2" data-i18n="day2">الثلاثاء</li>
+  <li data-day="3" data-i18n="day3">الأربعاء</li>
+  <li data-day="4" data-i18n="day4">الخميس</li>
+  <li data-day="5" data-i18n="day5">الجمعة</li>
+  <li data-day="6" data-i18n="day6">السبت</li>
+  <li data-day="all" data-i18n="allWeek">كل الأسبوع</li>
+      </ul>
+    </div>
+    <button id="close-sidebar" class="menu-close hidden">إغلاق</button>
+  </aside>
+
+  <main>
+    <section id="next-lecture" class="card">
+      <h2 data-i18n="nextLecture">المحاضرة القادمة</h2>
+      <div id="next-info" data-i18n="noLectures">لا يوجد محاضرات مجدولة</div>
+      <div id="countdown" class="countdown">--:--:--</div>
+    </section>
+
+    <section id="add-lecture-section" class="card hidden">
+      <h2 data-i18n="addLecture">إضافة محاضرة</h2>
+      <form id="lecture-form">
+        <div class="row">
+          <label><span data-i18n="fieldTitle">اسم المحاضرة</span><input type="text" id="title" required></label>
+        </div>
+        <div class="row">
+          <label><span data-i18n="fieldType">النوع</span>
+            <select id="type">
+              <option value="theory" data-i18n-option="typeTheory">📘 نظري</option>
+              <option value="practical" data-i18n-option="typePractical">🔬 عملي</option>
+              <option value="lab" data-i18n-option="typeLab">🧪 مخبر</option>
+              <option value="training" data-i18n-option="typeTraining">🏫 تدريب</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label><span data-i18n="fieldTeacher">اسم الدكتور</span><input type="text" id="teacher"></label>
+        </div>
+        <div class="row">
+          <label><span data-i18n="fieldRoom">القاعة</span><input type="text" id="room"></label>
+        </div>
+        <div class="row">
+          <label><span data-i18n="fieldDay">اليوم</span>
+            <select id="day">
+              <option value="0" data-i18n-option="day0">الأحد</option>
+              <option value="1" data-i18n-option="day1">الأثنين</option>
+              <option value="2" data-i18n-option="day2">الثلاثاء</option>
+              <option value="3" data-i18n-option="day3">الأربعاء</option>
+              <option value="4" data-i18n-option="day4">الخميس</option>
+              <option value="5" data-i18n-option="day5">الجمعة</option>
+              <option value="6" data-i18n-option="day6">السبت</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label><span data-i18n="fieldTime">الوقت</span><input type="time" id="time" required></label>
+        </div>
+        <div class="row">
+          <label><span data-i18n="fieldGroup">الفئة/المجموعة</span><input type="text" id="group"></label>
+        </div>
+        <div class="row actions">
+          <button type="submit" data-i18n="saveLecture">حفظ المحاضرة</button>
+          <button type="button" id="clear-btn" data-i18n="clearAll">مسح الكل</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="timetable-section" class="card">
+      <h2 data-i18n="timetableTitle">الجدول الأسبوعي</h2>
+      <div class="controls">
+        <button id="export-pdf" class="hidden" data-i18n="exportPdf">حفظ/طباعة PDF</button>
+      </div>
+      <div id="timetable" class="timetable"></div>
+    </section>
+  </main>
+
+  <template id="lecture-template">
+    <div class="lecture">
+      <div class="lecture-main">
+        <div class="lecture-title"></div>
+        <div class="lecture-meta"></div>
+      </div>
+      <div class="lecture-time"></div>
+      <div class="lecture-actions">
+        <button class="edit-lecture" title="تعديل">✏️</button>
+        <button class="delete-lecture" title="حذف">🗑️</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="app.js" type="module"></script>
+
+  <!-- Info modal -->
+  <div id="info-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="info-title">معلومات عن التطبيق</h3>
+      <ul class="info-list">
+        <li><a href="https://engabdullahmar.github.io/MY" target="_blank" rel="noopener">من نحن</a></li>
+        <li><a href="https://t.me/mar01abdullah" target="_blank" rel="noopener">تواصل مع المطور</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61579097697055" target="_blank" rel="noopener">تابعنا على الفيسبوك</a></li>
+      </ul>
+      <div class="modal-actions"><button id="close-info">إغلاق</button></div>
+    </div>
+  </div>
+  <!-- Toast container for non-blocking messages -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true" class="toast-container"></div>
+
+  <!-- Confirm modal (replaces window.confirm) -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" role="document">
+      <h3 id="confirm-title">تأكيد</h3>
+      <div id="confirm-message">هل أنت متأكد؟</div>
+      <div class="modal-actions">
+        <button id="confirm-cancel">إلغاء</button>
+        <button id="confirm-ok">تأكيد</button>
+      </div>
+    </div>
+  </div>
+</body>
+<!-- Footer credit -->
+<div class="app-footer" aria-hidden="true">تم تطوير بواسطة <a href="https:/github.com/engabdullahmar" target="_blank" rel="noopener">AbdullahAl-asaad</a> &amp; <a href="#" target="_blank" rel="noopener">ARX-Tech</a></div>
+</html>
